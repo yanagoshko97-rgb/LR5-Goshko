@@ -1,37 +1,87 @@
-# The command that runs the program. If the interpreter field is set, it will have priority and this run command will do nothing
+# Блок запуска приложения
+# Определяет команду, которая будет выполняться при нажатии кнопки Run.
+# В данном случае запускается файл main.py с использованием Python 3.
 run = "python3 main.py"
 
-# The primary language of the repl. There can be others, though!
+
+# Блок основных параметров проекта
+# Указывает используемый язык программирования и главный файл проекта.
 language = "python3"
 entrypoint = "main.py"
-# A list of globs that specify which files and directories should
-# be hidden in the workspace.
-hidden = ["venv", ".config", "**/__pycache__", "**/.mypy_cache", "**/*.pyc"]
+
+
+# Блок скрытых файлов и каталогов
+# Перечисляет файлы и папки, которые не отображаются в рабочей области Replit.
+hidden = [
+  "venv",
+  ".config",
+  "**/__pycache__",
+  "**/.mypy_cache",
+  "**/*.pyc"
+]
+
+
+# Блок выбора версии Python
+# Подключает модуль интерпретатора Python 3.10.
 modules = ["python-3.10"]
 
-# Specifies which nix channel to use when building the environment.
+
+# Блок настройки системного окружения Nix
+# Определяет используемый канал пакетов и дополнительные системные зависимости.
 [nix]
+
+# Используемый стабильный канал Nix.
 channel = "stable-22_11"
+
+# Подключение системного отладчика gdb.
 packages = ["gdb"]
 
+
+# Блок переменных окружения
+# Используется для хранения пользовательских переменных среды.
 [env]
 
-# Enable unit tests. This is only supported for a few languages.
+
+# Блок настройки модульного тестирования
+# Определяет язык, используемый для запуска тестов.
 [unitTest]
+
+# Язык выполнения тестов.
 language = "python3"
 
-# These are the files that need to be preserved when this 
-# language template is used as the base language template
-# for Python repos imported from GitHub
-[gitHubImport]
-requiredFiles = [".replit", "replit.nix", ".config", "venv"]
 
+# Блок импорта проектов из GitHub
+# Указывает файлы и каталоги, которые должны сохраняться при импорте репозитория.
+[gitHubImport]
+
+requiredFiles = [
+  ".replit",
+  "replit.nix",
+  ".config",
+  "venv"
+]
+
+
+# Блок развертывания приложения
+# Определяет команду запуска при публикации проекта.
 [deployment]
+
 run = ["sh", "-c", "python3 main.py"]
 
+
+# Блок настройки сетевых портов
+# Выполняет сопоставление внутреннего и внешнего портов приложения.
 [[ports]]
+
+# Порт, на котором работает приложение внутри контейнера.
 localPort = 5000
+
+# Порт, доступный пользователю извне.
 externalPort = 80
 
+
+# Блок параметров ИИ-ассистента Replit
+# Включает расширенный режим работы встроенного помощника.
 [agent]
+
 expertMode = true
